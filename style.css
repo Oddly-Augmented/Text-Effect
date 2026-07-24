@@ -1,0 +1,182 @@
+/* =========================
+   PAGE STYLES
+   ========================= */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px;
+  background: #0b0b0b;
+  color: #f5f5f5;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.7;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.story {
+  margin: 0 0 24px;
+}
+
+.white-clean {
+  color: #f5f5f5;
+}
+
+/* =========================
+   BASE JITTER TEXT
+   ========================= */
+
+.jitter-text {
+  display: inline-flex;
+  white-space: pre;
+  vertical-align: baseline;
+
+  /* Change this to make letters move more or less */
+  --jitter-x-min: -1px;
+  --jitter-x-max: 1px;
+  --jitter-y-min: -1px;
+  --jitter-y-max: 1px;
+
+  /* Change this to allow more or less rotation */
+  --jitter-rot-min: -1deg;
+  --jitter-rot-max: 1deg;
+
+  /* Change these to make animation faster/slower */
+  --dur-min: 0.10s;
+  --dur-max: 0.26s;
+
+  /* Change this to spread out letter timing more */
+  --delay-min: 0s;
+  --delay-max: 0.30s;
+
+  /* Default color variables */
+  --text-color: #ffd84d;
+  --glow-1: rgba(255, 216, 77, 0.95);
+  --glow-2: rgba(255, 216, 77, 0.70);
+  --glow-3: rgba(255, 184, 28, 0.45);
+  --glow-boost-1: rgba(255, 236, 140, 1);
+  --glow-boost-2: rgba(255, 216, 77, 0.9);
+  --glow-boost-3: rgba(255, 184, 28, 0.65);
+}
+
+.jitter-text .letter {
+  display: inline-block;
+  color: var(--letter-color, var(--text-color));
+  will-change: transform, text-shadow;
+  animation-name: randomJitter;
+  animation-duration: var(--dur, 0.18s);
+  animation-delay: var(--delay, 0s);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+
+  text-shadow:
+    0 0 2px var(--glow-1),
+    0 0 6px var(--glow-2),
+    0 0 12px var(--glow-3);
+}
+
+.jitter-text .space {
+  display: inline-block;
+  width: 0.32em;
+}
+
+/* =========================
+   COLOR CLASSES
+   use class="jitter-text jitter-text-yellow"
+   ========================= */
+
+.jitter-text-yellow {
+  --text-color: #ffd84d;
+  --glow-1: rgba(255, 216, 77, 0.95);
+  --glow-2: rgba(255, 216, 77, 0.70);
+  --glow-3: rgba(255, 184, 28, 0.45);
+  --glow-boost-1: rgba(255, 236, 140, 1);
+  --glow-boost-2: rgba(255, 216, 77, 0.9);
+  --glow-boost-3: rgba(255, 184, 28, 0.65);
+}
+
+.jitter-text-red {
+  --text-color: #ff6b6b;
+  --glow-1: rgba(255, 107, 107, 0.95);
+  --glow-2: rgba(255, 107, 107, 0.70);
+  --glow-3: rgba(255, 60, 60, 0.45);
+  --glow-boost-1: rgba(255, 170, 170, 1);
+  --glow-boost-2: rgba(255, 107, 107, 0.9);
+  --glow-boost-3: rgba(255, 60, 60, 0.65);
+}
+
+.jitter-text-blue {
+  --text-color: #6bc7ff;
+  --glow-1: rgba(107, 199, 255, 0.95);
+  --glow-2: rgba(107, 199, 255, 0.70);
+  --glow-3: rgba(40, 140, 255, 0.45);
+  --glow-boost-1: rgba(180, 230, 255, 1);
+  --glow-boost-2: rgba(107, 199, 255, 0.9);
+  --glow-boost-3: rgba(40, 140, 255, 0.65);
+}
+
+.jitter-text-green {
+  --text-color: #7dff9b;
+  --glow-1: rgba(125, 255, 155, 0.95);
+  --glow-2: rgba(125, 255, 155, 0.70);
+  --glow-3: rgba(60, 220, 120, 0.45);
+  --glow-boost-1: rgba(190, 255, 210, 1);
+  --glow-boost-2: rgba(125, 255, 155, 0.9);
+  --glow-boost-3: rgba(60, 220, 120, 0.65);
+}
+
+.jitter-text-purple {
+  --text-color: #c58cff;
+  --glow-1: rgba(197, 140, 255, 0.95);
+  --glow-2: rgba(197, 140, 255, 0.70);
+  --glow-3: rgba(150, 90, 255, 0.45);
+  --glow-boost-1: rgba(225, 195, 255, 1);
+  --glow-boost-2: rgba(197, 140, 255, 0.9);
+  --glow-boost-3: rgba(150, 90, 255, 0.65);
+}
+
+/* Rainbow mode:
+   each letter gets its own color from JS */
+.jitter-text-rainbow {
+  --glow-1: rgba(255, 255, 255, 0.95);
+  --glow-2: rgba(255, 255, 255, 0.50);
+  --glow-3: rgba(255, 255, 255, 0.20);
+  --glow-boost-1: rgba(255, 255, 255, 1);
+  --glow-boost-2: rgba(255, 255, 255, 0.75);
+  --glow-boost-3: rgba(255, 255, 255, 0.35);
+}
+
+/* =========================
+   ANIMATION
+   ========================= */
+
+@keyframes randomJitter {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+    text-shadow:
+      0 0 2px var(--glow-1),
+      0 0 6px var(--glow-2),
+      0 0 12px var(--glow-3);
+  }
+  25% {
+    transform: translate(var(--x1), var(--y1)) rotate(var(--r1));
+  }
+  50% {
+    transform: translate(var(--x2), var(--y2)) rotate(var(--r2));
+    text-shadow:
+      0 0 2px var(--glow-boost-1),
+      0 0 8px var(--glow-boost-2),
+      0 0 14px var(--glow-boost-3);
+  }
+  75% {
+    transform: translate(var(--x3), var(--y3)) rotate(var(--r3));
+  }
+  100% {
+    transform: translate(var(--x4), var(--y4)) rotate(var(--r4));
+  }
+}
